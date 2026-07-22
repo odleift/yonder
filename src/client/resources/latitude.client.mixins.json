@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"package": "be.odleift.latitude.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"SkyRendererMixin",
+		"DebugScreenEntriesMixin",
+		"SkyRendererSunriseMixin",
+		"AtmosphericFogEnvironmentMixin",
+		"AttributeTrackSamplerMixin",
+		"CompassAngleStateMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
