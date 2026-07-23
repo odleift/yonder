@@ -9,7 +9,8 @@
 		"AtmosphericFogEnvironmentMixin",
 		"AttributeTrackSamplerMixin",
 		"CompassAngleStateMixin"
-	],
+
+			],
 	"injectors": {
 		"defaultRequire": 1
 	},

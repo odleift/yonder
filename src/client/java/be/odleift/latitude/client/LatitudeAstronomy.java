@@ -37,8 +37,6 @@ public class LatitudeAstronomy {
         return (int)(mc().level.getGameTime() % 24000L);
     }
 
-
-    // Verloop binnen het jaar voor seizoensberekeningen
     public static double getYearProgress() {
         if (mc().level == null)
             return 0.0;
@@ -119,10 +117,10 @@ public class LatitudeAstronomy {
 
     public static double getSunElevationDegrees() {
 
-        double phi = getLatitudeRadians();
+        double phi = getSkyTiltRadians();
         double delta = getSolarDeclinationRadians();
         double H = getCurrentHourAngleRadians();
-        double h = Math.asin(Math.sin(phi) * Math.sin(delta) + Math.cos(phi) * Math.cos(delta) * Math.cos(H));
+        double h = Math.asin(Math.sin(-phi) * Math.sin(delta) + Math.cos(-phi) * Math.cos(delta) * Math.cos(H));
         return Math.toDegrees(h);
     }
 
@@ -203,4 +201,5 @@ public class LatitudeAstronomy {
             return 0.0;
         return -mc().player.getXRot();
     }
+
 }

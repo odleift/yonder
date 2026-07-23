@@ -59,6 +59,16 @@ public class SkyRendererMixin {
             float starBrightness
     ) {
 
+        //STARS
+        poseStack.pushPose();
+        // 3. Latitude tilt of the entire celestial sphere
+        poseStack.mulPose(Axis.XP.rotationDegrees(-LatitudeAstronomy.getSkyTiltDegrees()));
+        // 2. Daily rotation of the earth (sidereal)
+        poseStack.mulPose(Axis.ZP.rotationDegrees(LatitudeAstronomy.getSiderealRotationDegrees()));
+        // draw stars
+        this.renderStars(starBrightness, poseStack);
+        poseStack.popPose();
+
         //SUN
         poseStack.pushPose();
         // 3. Latitude tilt of the entire celestial sphere
@@ -78,22 +88,12 @@ public class SkyRendererMixin {
         // 3. Latitude tilt of the entire celestial sphere
         poseStack.mulPose(Axis.XP.rotationDegrees(-LatitudeAstronomy.getSkyTiltDegrees()));
         // 2. Daily rotation of the earth (synodic)
-        poseStack.mulPose(Axis.ZP.rotationDegrees(LatitudeAstronomy.getSolarRotationDegrees()+90F));
-        // 1. Place the moon opposite of the sun
-        // future: moons position more accurate
-        poseStack.mulPose(Axis.YP.rotationDegrees(-90.0F));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(LatitudeAstronomy.getSolarRotationDegrees()+180F));
         // 0. Correction from Vanilla (zenith to eastern horizon)
         poseStack.mulPose(Axis.ZP.rotationDegrees(-90F));
         // draw moon
         this.renderMoon(moonPhase, rainBrightness, poseStack);
         poseStack.popPose();
 
-        //STARS
-        poseStack.pushPose();
-        // 3. Latitude tilt of the entire celestial sphere
-        poseStack.mulPose(Axis.XP.rotationDegrees(-LatitudeAstronomy.getSkyTiltDegrees()));
-        // 2. Daily rotation of the earth (sidereal)
-        poseStack.mulPose(Axis.ZP.rotationDegrees(LatitudeAstronomy.getSiderealRotationDegrees()));
-        // draw stars
-        this.renderStars(starBrightness, poseStack);
-        poseStack.popPose();}}
+        }
+}
