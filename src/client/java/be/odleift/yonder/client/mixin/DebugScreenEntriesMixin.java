@@ -1,6 +1,6 @@
-package be.odleift.latitude.client.mixin;
+package be.odleift.yonder.client.mixin;
 
-import be.odleift.latitude.client.debug.LatitudeDayDebugEntry;
+import be.odleift.yonder.client.debug.YonderDayDebugEntry;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,10 +13,10 @@ public class DebugScreenEntriesMixin {
 
     @Inject(method = "<clinit>", at = @At("TAIL")
     )
-    private static void latitude$registerDebugEntry(
+    private static void yonder$registerDebugEntry(
             CallbackInfo ci
     ) {
-        DebugScreenEntries.register(Identifier.fromNamespaceAndPath("latitude", "day"), new LatitudeDayDebugEntry());
+        DebugScreenEntries.register(Identifier.fromNamespaceAndPath("yonder", "day"), new YonderDayDebugEntry());
 
     }
 }

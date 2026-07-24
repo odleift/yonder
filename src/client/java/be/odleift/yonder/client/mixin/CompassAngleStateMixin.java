@@ -1,6 +1,6 @@
-package be.odleift.latitude.client.mixin;
+package be.odleift.yonder.client.mixin;
 
-import be.odleift.latitude.client.LatitudeAstronomy;
+import be.odleift.yonder.client.YonderAstronomy;
 import net.minecraft.client.renderer.item.properties.numeric.CompassAngleState;
 import net.minecraft.world.entity.ItemOwner;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,7 +17,7 @@ public class CompassAngleStateMixin {
                     target = "Lnet/minecraft/client/renderer/item/properties/numeric/CompassAngleState;getWrappedVisualRotationY(Lnet/minecraft/world/entity/ItemOwner;)F"
             )
     )
-    private float latitude$flipCompassAtPole(ItemOwner owner) {
+    private float yonder$flipCompassAtPole(ItemOwner owner) {
 
         float rotation = owner.getVisualRotationYInDegrees() / 360.0F;
 
@@ -31,7 +31,7 @@ public class CompassAngleStateMixin {
          *
          * 0.5 = 180 degrees.
          */
-        if (LatitudeAstronomy.isAcrossPole()) {
+        if (YonderAstronomy.isAcrossPole()) {
             rotation += 0.5F;
         }
         return rotation % 1.0F;

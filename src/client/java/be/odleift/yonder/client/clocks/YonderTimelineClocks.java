@@ -1,14 +1,14 @@
-package be.odleift.latitude.client.clocks;
+package be.odleift.yonder.client.clocks;
 
-import be.odleift.latitude.client.LatitudeAstronomy;
+import be.odleift.yonder.client.YonderAstronomy;
 
-public class LatitudeTimelineClocks {
+public class YonderTimelineClocks {
 
 
     private static final double VANILLA_SUNSET_OFFSET = 784.0;
 
     public static long getSkyClockTicks() {
-        double elevation = LatitudeAstronomy.getSunElevationDegrees();
+        double elevation = YonderAstronomy.getSunElevationDegrees();
         double tick =
                 12000.0
                         - elevation * (6000.0 / 90.0);

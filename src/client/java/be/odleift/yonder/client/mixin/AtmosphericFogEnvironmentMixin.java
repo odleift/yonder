@@ -1,7 +1,7 @@
-package be.odleift.latitude.client.mixin;
+package be.odleift.yonder.client.mixin;
 
 import net.minecraft.client.renderer.fog.environment.AtmosphericFogEnvironment;
-import be.odleift.latitude.client.LatitudeAstronomy;
+import be.odleift.yonder.client.YonderAstronomy;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.Overwrite;
 @Mixin(AtmosphericFogEnvironment.class)
 public class AtmosphericFogEnvironmentMixin {
 
-    private static int Latitude$applyWeatherDarken(int color, float rainLevel, float thunderLevel) {
+    private static int yonder$applyWeatherDarken(int color, float rainLevel, float thunderLevel) {
 
         if (rainLevel > 0.0F) {
             float rainColorModifier = 1.0F - rainLevel * 0.5F;
@@ -61,7 +61,7 @@ public int getBaseColor(
 
     if (renderDistance >= 4) {
 
-        double azimuth = Math.toRadians(-LatitudeAstronomy.getSunAzimuthDegrees() - 180.0F);
+        double azimuth = Math.toRadians(-YonderAstronomy.getSunAzimuthDegrees() - 180.0F);
 
         float sunX = (float) Math.sin(azimuth);
         float sunZ = (float) Math.cos(azimuth);
@@ -101,7 +101,7 @@ public int getBaseColor(
                     .getValue(EnvironmentAttributes.SKY_COLOR, partialTicks);
 
     skyColor =
-            Latitude$applyWeatherDarken(
+            yonder$applyWeatherDarken(
                     skyColor,
                     level.getRainLevel(partialTicks),
                     level.getThunderLevel(partialTicks)

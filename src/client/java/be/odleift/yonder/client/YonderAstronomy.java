@@ -1,8 +1,8 @@
-package be.odleift.latitude.client;
+package be.odleift.yonder.client;
 
 import net.minecraft.client.Minecraft;
 
-public class LatitudeAstronomy {
+public class YonderAstronomy {
 
     private static Minecraft mc() {
         return Minecraft.getInstance();
@@ -46,7 +46,7 @@ public class LatitudeAstronomy {
     }
 
     // PLANET
-    public static final int BLOCKS_PER_HEMISPHERE = 250;
+    public static final int BLOCKS_PER_HEMISPHERE = 2500;
     public static final int PLANET_HEIGHT_BLOCKS = BLOCKS_PER_HEMISPHERE * 4;
 
     public static double getPlanetCoordinate() {
@@ -65,8 +65,8 @@ public class LatitudeAstronomy {
         return mc().player.getZ() * Math.PI / 2.0 / BLOCKS_PER_HEMISPHERE;
     }
 
-    public static double getLatitudeDegrees() {return Math.toDegrees(getLatitudeRadians());}
-    public static double getLatitudeRadians() {
+    public static double getyonderDegrees() {return Math.toDegrees(getyonderRadians());}
+    public static double getyonderRadians() {
         double p = getPlanetCoordinate();
         if (p <= BLOCKS_PER_HEMISPHERE) return p * Math.PI / 2.0 / BLOCKS_PER_HEMISPHERE;
         if (p <= 2 * BLOCKS_PER_HEMISPHERE) return Math.PI / 2.0 - (p - BLOCKS_PER_HEMISPHERE) * Math.PI / 2.0 / BLOCKS_PER_HEMISPHERE;
@@ -75,8 +75,8 @@ public class LatitudeAstronomy {
     }
 
     // 1.0 = equator ; 0.0 = poles
-    public static double getLatitudeFactor() {
-        return 1.0 - Math.abs(getLatitudeRadians()) / (Math.PI / 2.0);
+    public static double getyonderFactor() {
+        return 1.0 - Math.abs(getyonderRadians()) / (Math.PI / 2.0);
     }
 
     public static boolean isAcrossPole() {
@@ -94,17 +94,17 @@ public class LatitudeAstronomy {
     }
 
     public static boolean isPolarDay() {
-        double c = -Math.tan(getLatitudeRadians()) * Math.tan(getSolarDeclinationRadians());
+        double c = -Math.tan(getyonderRadians()) * Math.tan(getSolarDeclinationRadians());
         return c < -1.0;
     }
 
     public static boolean isPolarNight() {
-        double c = -Math.tan(getLatitudeRadians()) * Math.tan(getSolarDeclinationRadians());
+        double c = -Math.tan(getyonderRadians()) * Math.tan(getSolarDeclinationRadians());
         return c > 1.0;
     }
 
     public static double getHourAngleRadians() {
-        double c = -Math.tan(getLatitudeRadians()) * Math.tan(getSolarDeclinationRadians());
+        double c = -Math.tan(getyonderRadians()) * Math.tan(getSolarDeclinationRadians());
         if (c < -1.0) return Math.PI;
         if (c > 1.0) return 0.0;
         return Math.acos(c);
@@ -126,7 +126,7 @@ public class LatitudeAstronomy {
 
     public static double getSunAzimuthDegrees() {return Math.toDegrees(getSunAzimuthRadians());}
     public static double getSunAzimuthRadians() {
-        double phi = getLatitudeRadians();
+        double phi = getyonderRadians();
         double delta = getSolarDeclinationRadians();
         double H = getCurrentHourAngleRadians();
         double A = Math.atan2(-Math.sin(H), Math.tan(delta) * Math.cos(phi) - Math.sin(phi) * Math.cos(H));
@@ -136,7 +136,7 @@ public class LatitudeAstronomy {
     }
 
     public static double getSolarNoonAltitudeRadians() {
-        return Math.PI / 2.0 - Math.abs(getLatitudeRadians() - getSolarDeclinationRadians());
+        return Math.PI / 2.0 - Math.abs(getyonderRadians() - getSolarDeclinationRadians());
     }
     public static double getSolarNoonAltitude() {return Math.toDegrees(getSolarNoonAltitudeRadians());}
 
@@ -156,7 +156,7 @@ public class LatitudeAstronomy {
     public static int getSunsetTicks() {return SOLAR_NOON + getDayLengthTicks() / 2;}
 
     private static double calculateHorizonAzimuthRadians(double H) {
-        double phi = getLatitudeRadians();
+        double phi = getyonderRadians();
         double delta = getSolarDeclinationRadians();
         double A = Math.atan2(-Math.sin(H), Math.tan(delta) * Math.cos(phi) - Math.sin(phi) * Math.cos(H));
         if (A < 0)
@@ -183,8 +183,8 @@ public class LatitudeAstronomy {
     }
 
     public static String formatAngle(double angle) {return String.format("%.1f°", angle);}
-    public static String formatLatitude() {
-        double lat = getLatitudeDegrees();
+    public static String formatyonder() {
+        double lat = getyonderDegrees();
         return String.format("%.1f° %s", Math.abs(lat), lat >= 0 ? "N" : "S");
     }
 

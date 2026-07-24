@@ -1,4 +1,4 @@
-package be.odleift.latitude.mixin;
+package be.odleift.yonder.mixin;
 
 import net.minecraft.server.MinecraftServer;
 import org.spongepowered.asm.mixin.Mixin;

@@ -1,6 +1,6 @@
-package be.odleift.latitude.client.mixin;
+package be.odleift.yonder.client.mixin;
 
-import be.odleift.latitude.client.clocks.LatitudeTimelineClocks;
+import be.odleift.yonder.client.clocks.YonderTimelineClocks;
 import net.minecraft.world.timeline.AttributeTrackSampler;
 import net.minecraft.world.clock.ClockManager;
 import org.spongepowered.asm.mixin.Final;
@@ -23,10 +23,10 @@ public abstract class AttributeTrackSamplerMixin {
                     target = "Lnet/minecraft/world/clock/ClockManager;getTotalTicks(Lnet/minecraft/core/Holder;)J"
             )
     )
-    private long latitude$useAstronomicalTimeline(
+    private long yonder$useAstronomicalTimeline(
             ClockManager manager,
             net.minecraft.core.Holder<?> clock
     ) {
-        return LatitudeTimelineClocks.getSkyClockTicks();
+        return YonderTimelineClocks.getSkyClockTicks();
     }
 }

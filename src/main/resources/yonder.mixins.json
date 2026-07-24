@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "be.odleift.latitude.mixin",
+	"package": "be.odleift.yonder.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"ExampleMixin"

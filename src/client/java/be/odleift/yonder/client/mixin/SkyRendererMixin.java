@@ -1,6 +1,6 @@
-package be.odleift.latitude.client.mixin;
+package be.odleift.yonder.client.mixin;
 
-import be.odleift.latitude.client.LatitudeAstronomy;
+import be.odleift.yonder.client.YonderAstronomy;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.SkyRenderer;
@@ -45,7 +45,7 @@ public class SkyRendererMixin {
 
     /**
      * @author odleift
-     * @reason Replaces the vanilla sunrise/sunset fan so it follows Latitude's
+     * @reason Replaces the vanilla sunrise/sunset fan so it follows yonder's
      * astronomical sun position instead of the vanilla timeline.
      */
     @Overwrite
@@ -61,22 +61,22 @@ public class SkyRendererMixin {
 
         //STARS
         poseStack.pushPose();
-        // 3. Latitude tilt of the entire celestial sphere
-        poseStack.mulPose(Axis.XP.rotationDegrees(-LatitudeAstronomy.getSkyTiltDegrees()));
+        // 3. yonder tilt of the entire celestial sphere
+        poseStack.mulPose(Axis.XP.rotationDegrees(-YonderAstronomy.getSkyTiltDegrees()));
         // 2. Daily rotation of the earth (sidereal)
-        poseStack.mulPose(Axis.ZP.rotationDegrees(LatitudeAstronomy.getSiderealRotationDegrees()));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(YonderAstronomy.getSiderealRotationDegrees()));
         // draw stars
         this.renderStars(starBrightness, poseStack);
         poseStack.popPose();
 
         //SUN
         poseStack.pushPose();
-        // 3. Latitude tilt of the entire celestial sphere
-        poseStack.mulPose(Axis.XP.rotationDegrees(-LatitudeAstronomy.getSkyTiltDegrees()));
+        // 3. yonder tilt of the entire celestial sphere
+        poseStack.mulPose(Axis.XP.rotationDegrees(-YonderAstronomy.getSkyTiltDegrees()));
         // 2. Daily rotation of the earth (synodic)
-        poseStack.mulPose(Axis.ZP.rotationDegrees(LatitudeAstronomy.getSolarRotationDegrees()));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(YonderAstronomy.getSolarRotationDegrees()));
         // 1. Declination of the sun
-        poseStack.mulPose(Axis.YP.rotationDegrees(LatitudeAstronomy.getSolarDeclinationDegrees()));
+        poseStack.mulPose(Axis.YP.rotationDegrees(YonderAstronomy.getSolarDeclinationDegrees()));
         // 0. Correction from Vanilla (zenith to eastern horizon)
         poseStack.mulPose(Axis.ZP.rotationDegrees(-90F));
         // draw sun
@@ -85,10 +85,10 @@ public class SkyRendererMixin {
 
         //MOON
         poseStack.pushPose();
-        // 3. Latitude tilt of the entire celestial sphere
-        poseStack.mulPose(Axis.XP.rotationDegrees(-LatitudeAstronomy.getSkyTiltDegrees()));
+        // 3. yonder tilt of the entire celestial sphere
+        poseStack.mulPose(Axis.XP.rotationDegrees(-YonderAstronomy.getSkyTiltDegrees()));
         // 2. Daily rotation of the earth (synodic)
-        poseStack.mulPose(Axis.ZP.rotationDegrees(LatitudeAstronomy.getSolarRotationDegrees()+180F));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(YonderAstronomy.getSolarRotationDegrees()+180F));
         // 0. Correction from Vanilla (zenith to eastern horizon)
         poseStack.mulPose(Axis.ZP.rotationDegrees(-90F));
         // draw moon

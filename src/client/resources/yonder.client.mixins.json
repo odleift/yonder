@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "be.odleift.latitude.client.mixin",
+	"package": "be.odleift.yonder.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"SkyRendererMixin",

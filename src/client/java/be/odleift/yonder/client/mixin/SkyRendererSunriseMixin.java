@@ -1,6 +1,6 @@
-package be.odleift.latitude.client.mixin;
+package be.odleift.yonder.client.mixin;
 
-import be.odleift.latitude.client.LatitudeAstronomy;
+import be.odleift.yonder.client.YonderAstronomy;
 import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.systems.RenderPass;
@@ -47,7 +47,7 @@ public class SkyRendererSunriseMixin {
         poseStack.pushPose();
         // Vanilla correction
         poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
-        float azimuth = (float) LatitudeAstronomy.getSunAzimuthDegrees();
+        float azimuth = (float) YonderAstronomy.getSunAzimuthDegrees();
         poseStack.mulPose(Axis.ZP.rotationDegrees(azimuth + 180.0F));
 
         Matrix4fStack modelViewStack = RenderSystem.getModelViewStack();

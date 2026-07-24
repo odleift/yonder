@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "latitude",
+	"id": "yonder",
 	"version": "${version}",
-	"name": "Latitude",
+	"name": "yonder",
 	"description": "This is an example description! Tell everyone what your mod is about!",
 	"authors": [
 		"Me!"
@@ -12,23 +12,23 @@
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
 	"license": "CC0-1.0",
-	"icon": "assets/latitude/icon.png",
+	"icon": "assets/yonder/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"be.odleift.latitude.Latitude"
+			"be.odleift.yonder.Yonder"
 		],
 		"client": [
-          "be.odleift.latitude.client.LatitudeClient"
+          "be.odleift.yonder.client.YonderClient"
 		],
 		"fabric-datagen": [
-          "be.odleift.latitude.client.LatitudeDataGenerator"
+          "be.odleift.yonder.client.YonderDataGenerator"
 		]
 	},
 	"mixins": [
-		"latitude.mixins.json",
+		"yonder.mixins.json",
 		{
-			"config": "latitude.client.mixins.json",
+			"config": "yonder.client.mixins.json",
 			"environment": "client"
 		}
 	],
