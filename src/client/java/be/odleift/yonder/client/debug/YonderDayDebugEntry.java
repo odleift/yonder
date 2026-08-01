@@ -64,7 +64,7 @@ public class YonderDayDebugEntry implements DebugScreenEntry {
 
         displayer.addLine("");
         displayer.addLine("=== PLANET ===");
-        displayer.addLine(String.format("yonder %.1f° %s", Math.abs(YonderAstronomy.getyonderDegrees()), YonderAstronomy.getyonderDegrees() >= 0 ? "N" : "S"));
+        displayer.addLine(String.format("yonder %.1f° %s", Math.abs(YonderAstronomy.getLatitudeDegrees()), YonderAstronomy.getLatitudeDegrees() >= 0 ? "N" : "S"));
 
         if (Minecraft.getInstance().player != null) {
             float biomeTemperature =
@@ -75,7 +75,7 @@ public class YonderDayDebugEntry implements DebugScreenEntry {
             displayer.addLine(String.format("Biome temperature: %.2f", biomeTemperature));
             displayer.addLine(String.format("Player Z: %.1f", Minecraft.getInstance().player.getZ()));
             displayer.addLine(String.format("Planet coord: %.1f", YonderAstronomy.getPlanetCoordinate()));
-            displayer.addLine(String.format("yonder: %.1f", YonderAstronomy.getyonderDegrees()));
+            displayer.addLine(String.format("yonder: %.1f", YonderAstronomy.getLatitudeDegrees()));
         }
 
         displayer.addLine("");

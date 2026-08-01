@@ -10,6 +10,7 @@
 		"AttributeTrackSamplerMixin",
 		"CompassAngleStateMixin"
 
+
 			],
 	"injectors": {
 		"defaultRequire": 1
@@ -18,3 +19,4 @@
 		"requireAnnotations": true
 	}
 }
+
