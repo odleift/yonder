@@ -75,7 +75,6 @@ public class YonderDayDebugEntry implements DebugScreenEntry {
             displayer.addLine(String.format("Biome temperature: %.2f", biomeTemperature));
             displayer.addLine(String.format("Player Z: %.1f", Minecraft.getInstance().player.getZ()));
             displayer.addLine(String.format("Planet coord: %.1f", YonderAstronomy.getPlanetCoordinate()));
-            displayer.addLine(String.format("yonder: %.1f", YonderAstronomy.getLatitudeDegrees()));
         }
 
         displayer.addLine("");

@@ -8,7 +8,9 @@
 		"SkyRendererSunriseMixin",
 		"AtmosphericFogEnvironmentMixin",
 		"AttributeTrackSamplerMixin",
-		"CompassAngleStateMixin"
+		"CompassAngleStateMixin",
+		"MultiNoiseBiomeSourceMixin",
+		"MultiNoiseBiomeSourceAccessor"
 
 
 			],

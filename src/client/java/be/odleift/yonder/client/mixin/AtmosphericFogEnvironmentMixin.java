@@ -24,19 +24,10 @@ public class AtmosphericFogEnvironmentMixin {
             float rainColorModifier = 1.0F - rainLevel * 0.5F;
             float rainBlueColorModifier = 1.0F - rainLevel * 0.4F;
 
-            color = ARGB.scaleRGB(
-                    color,
-                    rainColorModifier,
-                    rainColorModifier,
-                    rainBlueColorModifier
-            );
+            color = ARGB.scaleRGB(color, rainColorModifier, rainColorModifier, rainBlueColorModifier);
         }
 
-        if (thunderLevel > 0.0F) {
-            color = ARGB.scaleRGB(
-                    color,
-                    1.0F - thunderLevel * 0.5F
-            );
+        if (thunderLevel > 0.0F) {color = ARGB.scaleRGB(color, 1.0F - thunderLevel * 0.5F);
         }
 
         return color;
